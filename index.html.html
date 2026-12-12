@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>TAIMOOR CYBER LAB</title>
+<style>
+:root{--bg:#07111f;--panel:#101f33;--panel2:#142943;--text:#edf5ff;--muted:#a8bad0;--accent:#39d5c5;--line:#29425e}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#07111f,#0d1c30);color:var(--text);font:16px/1.5 system-ui,Arial,sans-serif}
+header{padding:24px 18px 18px;text-align:center;border-bottom:1px solid var(--line)}header h1{margin:0;color:var(--accent);font-size:clamp(24px,6vw,34px)}header p{margin:6px 0 0;color:var(--muted)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px;position:sticky;top:0;background:#091625;z-index:5;border-bottom:1px solid var(--line)}
+nav button{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 14px;border-radius:10px;font-weight:650}
+nav button.active{background:var(--accent);color:#04121a;border-color:var(--accent)}
+main{max-width:900px;margin:auto;padding:16px}.page{display:none}.page.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}
+h2{margin:0 0 10px;color:var(--accent)}h3{margin:14px 0 6px}
+p,.muted{color:var(--muted)}label{display:block;margin:12px 0 5px}
+input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#071625;color:var(--text);font:inherit}
+textarea{min-height:90px}
+.action{margin-top:10px;padding:11px 15px;border:0;border-radius:10px;background:var(--accent);color:#06151b;font-weight:750}
+.result{margin-top:12px;padding:12px;border-radius:10px;background:var(--panel2);overflow-wrap:anywhere;min-height:42px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+li{margin:7px 0}.small{font-size:13px}.notice{border-left:4px solid #e8b85c;padding:10px 12px;background:#2b271b;border-radius:8px;color:#f4dfb2}
+</style>
+</head>
+<body>
+<header><h1>TAIMOOR CYBER LAB</h1><p>Free cybersecurity learning tools • Beginner friendly</p></header>
+<nav aria-label="Main navigation">
+<button class="active" data-page="home">Home</button><button data-page="password">Password Check</button><button data-page="generator">Password Generator</button><button data-page="wifi">Wi-Fi Security</button><button data-page="network">Network Basics</button><button data-page="ports">Port Guide</button><button data-page="hash">SHA-256</button><button data-page="url">URL Check</button><button data-page="quiz">Quiz</button>
+</nav>
+<main>
+<section id="home" class="page active"><div class="card"><h2>Welcome to your Cyber Lab</h2><p>Is website par har tool upar diye gaye buttons se khulega. Kisi section ko kholne ke liye uska button tap karein.</p><div class="notice">Educational use only. Sirf apne devices aur apne/authorized network par security testing karein. Ye website Wi-Fi passwords crack nahi karti.</div></div><div class="grid"><div class="card"><h3>Password safety</h3><p>Apne password ki strength check karein.</p></div><div class="card"><h3>Network learning</h3><p>IP addresses aur common ports samjhein.</p></div><div class="card"><h3>Web safety</h3><p>URL ke suspicious signs check karein.</p></div></div></section>
+<section id="password" class="page"><div class="card"><h2>Password Strength Checker</h2><label for="pw">Password type karein</label><input id="pw" type="password" placeholder="Enter a sample password"><button class="action" id="checkPw">Check strength</button><div class="result" id="pwResult">Result yahan nazar aayega.</div><p class="small">Apna asli ya kisi account ka current password yahan enter na karein. Test ke liye sample password use karein.</p></div></section>
+<section id="generator" class="page"><div class="card"><h2>Password Generator</h2><label for="plen">Length (12–32)</label><input id="plen" type="number" min="12" max="32" value="16"><button class="action" id="makePw">Generate password</button><div class="result" id="genResult">Generated password yahan nazar aayega.</div><button class="action" id="copyPw">Copy password</button><div class="result" id="copyResult"></div></div></section>
+<section id="wifi" class="page"><div class="card"><h2>Wi-Fi Security Guide</h2><ul><li><b>WPA3:</b> Agar router aur devices support karte hon to preferred option.</li><li><b>WPA2-AES:</b> WPA3 available na ho to strong option.</li><li><b>WEP / WPA:</b> Purane aur insecure standards; avoid karein.</li></ul><h3>Router safety checklist</h3><label><input type="checkbox"> Router admin password change kiya</label><label><input type="checkbox"> WPA2-AES ya WPA3 enabled hai</label><label><input type="checkbox"> WPS off hai (agar zaroorat nahi)</label><label><input type="checkbox"> Router firmware updated hai</label><label><input type="checkbox"> Guest network alag rakha hai</label></div></section>
+<section id="network" class="page"><div class="card"><h2>Network Basics</h2><p><b>IP address:</b> Network par device ki address identity.</p><p><b>Private IPv4 ranges:</b></p><ul><li>10.0.0.0 – 10.255.255.255</li><li>172.16.0.0 – 172.31.255.255</li><li>192.168.0.0 – 192.168.255.255</li></ul><p><b>Router:</b> Aapke local network ko doosre networks/internet se connect karta hai.</p></div></section>
+<section id="ports" class="page"><div class="card"><h2>Common Port Guide</h2><ul><li><b>20/21:</b> FTP</li><li><b>22:</b> SSH</li><li><b>25:</b> SMTP</li><li><b>53:</b> DNS</li><li><b>80:</b> HTTP</li><li><b>443:</b> HTTPS</li><li><b>3389:</b> Remote Desktop (RDP)</li></ul></div></section>
+<section id="hash" class="page"><div class="card"><h2>SHA-256 Text Hash</h2><label for="hashText">Text enter karein</label><textarea id="hashText" placeholder="Type text to hash"></textarea><button class="action" id="makeHash">Generate SHA-256</button><div class="result" id="hashResult">Hash yahan nazar aayega.</div></div></section>
+<section id="url" class="page"><div class="card"><h2>Basic URL Safety Check</h2><label for="urlText">Website address</label><input id="urlText" placeholder="https://example.com"><button class="action" id="checkUrl">Check URL signs</button><div class="result" id="urlResult">Result yahan nazar aayega.</div><p class="small">Ye basic offline hints hain, website ki guarantee ya live reputation check nahi.</p></div></section>
+<section id="quiz" class="page"><div class="card"><h2>Cybersecurity Quiz</h2><p>Public Wi-Fi par sab se behtar ehtiyaat kya hai?</p><button class="action answer" data-correct="false">Har website par apna password save karna</button><button class="action answer" data-correct="true">HTTPS use karna aur sensitive kaam se bachna</button><button class="action answer" data-correct="false">Apna hotspot password sab ko dena</button><div class="result" id="quizResult">Jawab select karein.</div></div></section>
+</main>
+<script>
+(function(){
+function byId(id){return document.getElementById(id)}
+function showPage(name){
+ document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('active',p.id===name)});
+ document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('active',b.dataset.page===name)});
+ window.scrollTo(0,0);
+}
+document.querySelectorAll('nav button').forEach(function(b){b.addEventListener('click',function(){showPage(b.dataset.page)})});
+byId('checkPw').addEventListener('click',function(){
+ var s=byId('pw').value, score=0;
+ if(s.length>=12)score++; if(/[a-z]/.test(s)&&/[A-Z]/.test(s))score++; if(/[0-9]/.test(s))score++; if(/[^A-Za-z0-9]/.test(s))score++;
+ var labels=['Very weak','Weak','Fair','Good','Strong'];
+ byId('pwResult').textContent=s.length===0?'Pehle sample password enter karein.':labels[score]+' ('+score+'/4 checks passed)';
+});
+byId('makePw').addEventListener('click',function(){
+ var n=Math.max(12,Math.min(32,parseInt(byId('plen').value,10)||16)), chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*?';
+ var out=''; for(var i=0;i<n;i++)out+=chars[Math.floor(Math.random()*chars.length)];
+ byId('genResult').textContent=out; byId('copyResult').textContent='';
+});
+byId('copyPw').addEventListener('click',async function(){
+ var val=byId('genResult').textContent;
+ try{await navigator.clipboard.writeText(val);byId('copyResult').textContent='Copied.'}
+ catch(e){byId('copyResult').textContent='Copy automatic nahi hua. Password ko press karke select/copy karein.'}
+});
+byId('makeHash').addEventListener('click',async function(){
+ var t=byId('hashText').value;
+ if(!t){byId('hashResult').textContent='Pehle text enter karein.';return}
+ if(!window.crypto||!crypto.subtle){byId('hashResult').textContent='Is browser/file mode mein SHA-256 available nahi. Safari/Chrome mein dobara try karein.';return}
+ try{var data=new TextEncoder().encode(t), digest=await crypto.subtle.digest('SHA-256',data);byId('hashResult').textContent=Array.from(new Uint8Array(digest)).map(function(b){return b.toString(16).padStart(2,'0')}).join('')}
+ catch(e){byId('hashResult').textContent='Hash generate nahi ho saka. Modern browser mein open karein.'}
+});
+byId('checkUrl').addEventListener('click',function(){
+ var v=byId('urlText').value.trim(), notes=[];
+ if(!v){byId('urlResult').textContent='Pehle URL enter karein.';return}
+ if(!/^https:\/\//i.test(v))notes.push('HTTPS nahi hai ya URL scheme missing hai.');
+ if(/@/.test(v))notes.push('@ symbol maujood hai; address carefully check karein.');
+ if(/xn--/i.test(v))notes.push('Punycode domain hai; spelling carefully verify karein.');
+ if(/^https:\/\/\d{1,3}(\.\d{1,3}){3}/i.test(v))notes.push('Domain ki jagah IP address use ho raha hai.');
+ byId('urlResult').textContent=notes.length?'Caution signs: '+notes.join(' '):'Koi basic warning sign detect nahi hua. Iska matlab ye guaranteed safe nahi.';
+});
+document.querySelectorAll('.answer').forEach(function(b){b.addEventListener('click',function(){byId('quizResult').textContent=b.dataset.correct==='true'?'Correct! HTTPS connection encrypted hota hai.':'Not quite. Dobara try karein.'})});
+})();
+</script>
+</body></html>
